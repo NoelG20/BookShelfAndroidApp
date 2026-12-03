@@ -1,0 +1,1 @@
+Created a Kotlin book shelf app for my CMP 431 Android programming class using architecture and understanding from modules in class to implement/design a multilayer android application. With git,api,databases,navagation,Ui and clean Kotlin code. 
