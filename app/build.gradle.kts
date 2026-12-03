@@ -8,7 +8,9 @@ plugins {
 android {
     namespace = "com.bookshelf"
     compileSdk {
-        version = release(37)
+        version = release(37) {
+            minorApiLevel = 1 //compose needs 37.1 to complie
+        }
     }
 
     defaultConfig {
