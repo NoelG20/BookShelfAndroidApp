@@ -19,14 +19,14 @@ data class BookDto(
     val key: String,
     val title: String = "Untitled",
     @SerialName("author_name") val authorNames: List<String> = emptyList(),
-    @SerialName("cover_id") val coverId: Int? = null
+    @SerialName("cover_i") val coverId: Int? = null // debugging cover not working
 )
 
 interface BookApiService {
     @GET("search.json")
     suspend fun searchBooks(
         @Query("q") query: String,
-        @Query("fields") fields: String = "key,title,author_name,cover_id",
+        @Query("fields") fields: String = "key,title,author_name,cover_i",
         @Query("limit") limit: Int = 20
     ): SearchResponseDto
 }

@@ -36,6 +36,7 @@ fun BookDisplay(book: Book, actions: @Composable () -> Unit) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(text = book.title, style = MaterialTheme.typography.titleSmall)
                 Text(text = book.author, style = MaterialTheme.typography.bodyMedium)
+              //  Text(text = book.coverUrl ?: "NO COVER URL") just to test cover loading or not
             }
 
 

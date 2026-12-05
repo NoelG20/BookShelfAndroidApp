@@ -1,5 +1,6 @@
 package com.bookshelf.ui.theme
 
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -29,13 +30,14 @@ fun LibraryScreen() {
     if (books.isEmpty()) {
         Text(
             text = "No saved books. Search for a book and add it here.",
-            modifier = Modifier.padding(16.dp)
+            modifier = Modifier.padding(20.dp)
         )
     } else {
         LazyColumn(
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
+
 
 
             items(items = books, key = { book -> book.id }) { book ->
