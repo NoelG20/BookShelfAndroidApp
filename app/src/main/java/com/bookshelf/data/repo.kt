@@ -1,6 +1,8 @@
 package com.bookshelf.data
 
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.withContext
 
 
 interface BookRepository {
@@ -28,15 +30,21 @@ class BookRepositoryImpl(
     }
 
     override suspend fun insert(book: Book) {
-        dao.insertBook(book)
+        withContext(Dispatchers.IO) {
+            dao.insertBook(book)
+        }
     }
 
     override suspend fun update(book: Book) {
-        dao.updateBook(book)
+        withContext(Dispatchers.IO) {
+            dao.updateBook(book)
+        }
     }
 
     override suspend fun delete(book: Book) {
-        dao.deleteBook(book)
+        withContext(Dispatchers.IO) {
+            dao.deleteBook(book)
+        }
     }
 
     // first author only

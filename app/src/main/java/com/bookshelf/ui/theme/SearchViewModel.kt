@@ -29,8 +29,8 @@ sealed interface SearchUiState {
 class SearchViewModel(private val repository: BookRepository) : ViewModel() {
 
     // blank searches
-    private val ui_State = MutableStateFlow<SearchUiState>(SearchUiState.Idle)
-    val uiState: StateFlow<SearchUiState> = ui_State.asStateFlow()
+    private val _uiState = MutableStateFlow<SearchUiState>(SearchUiState.Idle)
+    val uiState: StateFlow<SearchUiState> = _uiState.asStateFlow()
 
     val savedIds: StateFlow<Set<String>> = repository.allBooks
         .map { books -> books.map { it.id }.toSet() }
@@ -40,16 +40,16 @@ class SearchViewModel(private val repository: BookRepository) : ViewModel() {
         val text = query.trim()
         if (text.isEmpty()) return // nothing typed, don't bother
 
-        ui_State.value = SearchUiState.Loading
+        _uiState.value = SearchUiState.Loading
 
         viewModelScope.launch {
             try {
                 val books = repository.searchBooks(text)
-                ui_State.value = SearchUiState.Success(books)
-            } catch (e: IOException) {
-                ui_State.value = SearchUiState.Error("Please try again")
+                _uiState.value = SearchUiState.Success(books)
+            } catch (_: IOException) {
+                _uiState.value = SearchUiState.Error("Please try again, connection not working")
             } catch (e: HttpException) {
-                ui_State.value = SearchUiState.Error("Sorry the service is down: ${e.code()}")
+                _uiState.value = SearchUiState.Error("Sorry the service is down: ${e.code()}")
 
             }
         }
